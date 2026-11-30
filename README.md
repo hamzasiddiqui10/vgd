@@ -45,16 +45,39 @@ Pushing the boundaries of object bias evaluation by testing the 320B-parameter `
 ### 6. Single-View VLM Temporal Reasoning (Shell Game)
 [➡️ View Experiment Details & Code](./experiment_vlm_eval_shellgame)
 
-Evaluating temporal object-tracking capabilities using `gemini-3.8-flash` (via OpenRouter) on POV shell game videos featuring three inverted cups over A, B, and C markers across `slow`, `medium`, and `fast` swap speeds. While default `'static'` frame sampling (1 fps) led to poor performance across tested VLMs (`glm-5.3-flash`, `google-gemma-4-31b-it`, and `gemini-3.8-flash`), switching to `'agentic'` processing mode—allowing dynamic frame selection—dramatically improved tracking, with the model accurately following `slow` and `medium` swap sequences as well as roughly half of the `fast` videos.
+Evaluating temporal object-tracking capabilities using `gemini-3.8-flash` (via OpenRouter) on POV shell game videos featuring three inverted cups over A, B, and C markers across `slow`, `medium`, and `fast` swap speeds. 
+
+While default `'static'` frame sampling (1 fps) led to poor performance across tested VLMs (`glm-5.3-flash`, `google-gemma-4-31b-it`, and `gemini-3.8-flash`), switching to `'agentic'` processing mode that allows dynamic frame selection dramatically improved tracking. 
+
+With `'agentic'` processing, the model accurately followed `slow` and `medium` swap sequences as well as roughly half of the `fast` videos.
 
 ### 7. Multi-View VLM Correspondence & Geometric Reasoning (Shell Game)
 [➡️ View Experiment Details & Code](./experiment_vlm_eval_shellgame_multiview)
 
-Extending the shell game to 2-camera stitched videos (`480p`, `20fps`, 11–12s) evaluated with `gemini-3.8-flash` (`'agentic'` mode) to test cross-view correspondence and geometric understanding when neither view alone suffices. Across three camera configurations—same direction (`shellgame_mv_a`), opposite/lateral inversion (`shellgame_mv_b`), and diagonal/side views (`shellgame_mv_c`)—27 of 41 videos completed without timeouts, achieving `top1acc` of `0.75`, `0.38`, and `0.0`, respectively. Although camera-setup reasoning indicated decent geometric awareness of the two-camera layout, the model struggled to fuse information across perspectives and often failed to track all swaps through to completion.
+Extending the shell game to 2-camera stitched videos (`480p`, `20fps`, 11–12s) evaluated with `gemini-3.8-flash` (`'agentic'` mode) to test cross-view correspondence and geometric understanding when neither view alone suffices.
+
+Video recorded across 3 camera configurations:
+  - same direction (`shellgame_mv_a`) [easy]
+  - opposite/lateral inversion (`shellgame_mv_b`) [hard] 
+  - diagonal/side views (`shellgame_mv_c`) [hard]
+  
+27 of 41 videos' API calls completed without timeouts, and for these 27 videos the `top1acc` of `0.75`, `0.38`, and `0.0` was achieved for each camera configuration respectively. 
+
+The model struggled to fuse information across perspectives and often failed to track all swaps through to completion.
+
+Caveat: For half of the videos, the model was explicitly asked to comment on the camera-setup. Those `camera-setup reasoning` indicated decent geometric awareness of the two-camera layout by the model.
 
 ### 8. Multi-View VLM Next-State Prediction (Rotating Prism)
 [➡️ View Experiment Details & Code](./experiment_vlm_eval_which_shape_next_cam0)
 
-Testing `gemini-3.8-flash` (`'agentic'` mode) on short (~5s) stitched 2-camera videos (`480p`, `20fps`) of a rotating 4-sided paper prism marked with unique shapes (`square`, `rectangle`, `circle`, `triangle`) on each face, combining a bird's-eye view (`cam0`) with a table-level side view (`cam1`). Across 16 videos—11 clockwise (`which_shape_next_cam0_a`, requiring cross-view fusion when fewer than 4 turns occur) and 5 anti-clockwise (`which_shape_next_cam0_b`)—the model achieved `1.0` `top1acc` (16/16) with fast, low-token API calls, demonstrating accurate cross-view next-state prediction on short clips.
+Testing `gemini-3.8-flash` (`'agentic'` mode) on short (~5s) stitched 2-camera videos (`480p`, `20fps`) of a rotating 4-sided paper prism marked with unique shapes (`square`, `rectangle`, `circle`, `triangle`) on each face. 
+
+Combining a bird's-eye view (`cam0`) with a table-level side view (`cam1`). 
+
+Across 16 videos 
+  - 11 clockwise (`which_shape_next_cam0_a`, requiring cross-view fusion when fewer than 4 turns occur) and 
+  - 5 anti-clockwise (`which_shape_next_cam0_b`) 
+  
+the model achieved `1.0` `top1acc` (16/16) with fast, low-token API calls, demonstrating accurate cross-view next-state prediction on short clips. 
 
 ---
