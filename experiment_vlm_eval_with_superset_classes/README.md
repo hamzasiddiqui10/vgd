@@ -4,7 +4,7 @@
 To evaluate if massive, state-of-the-art Vision-Language Models (VLMs) inherently exhibit appearance or object bias when tasked with zero-shot video action recognition.
 
 **Experimental Setup:**  
-- Condensed the 174 SSv2 action classes into smaller semantic supersets (~10 classes per prompt) to stabilize the VLM's output distribution.
+- Condensed the 174 SSv2 action classes into smaller semantic superset of size 37 to stabilize the VLM's output distribution. Then from those 37 superset classes, ~10 classes were used per prompt.
 - Engineered a pipeline to encode custom distractor videos into base64 format and query a cloud-hosted VLM API.
 - Implemented strict system and human prompts forcing structured `json_object` responses to parse action probabilities, token usage, and latency.
 

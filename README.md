@@ -42,6 +42,8 @@ A large-scale training pipeline deployed on Slurm HPC clusters using HDF5 featur
 
 Pushing the boundaries of object bias evaluation by testing the 320B-parameter `glm-5.3-flash` VLM. We engineered a cloud-API pipeline with strict JSON schema enforcement to parse zero-shot action probabilities over condensed semantic supersets.
 
+Consolidated noisy video action labels with NLTK, reducing the target label space from 174 to 37 classes to improve evaluation protocol for VLMs.
+
 ### 6. Single-View VLM Temporal Reasoning (Shell Game)
 [➡️ View Experiment Details & Code](./experiment_vlm_eval_shellgame)
 
