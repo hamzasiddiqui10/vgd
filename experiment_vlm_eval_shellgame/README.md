@@ -8,9 +8,10 @@ then cups are moved around in shell game style.
 - 3 types of videos: slow, medium, fast to see temporal resoning of the model
 - For each video model picks from A,B,C
 
-
 ## Result:
-Results for the gemini-3.8-flash (processing mode: 'agentic').
+Note: Openrouter api by default was using processing mode: 'static' (picking 1 frame per second from input video) giving very poor results for models that I tried: glm-5.3-flash, google-gemma-4-31b-it, and gemini-3.8-flash.
+
+Finally good results achieved with: **gemini-3.8-flash (processing mode: 'agentic')**
 
 Very solid results. In the results table you will find not just top1acc by fast-medium-slow but also tokens and $$cost.
 
